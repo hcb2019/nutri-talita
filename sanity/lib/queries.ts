@@ -7,5 +7,5 @@ export async function getProfile() {
 
 export async function getCoupons() {
   const query = `*[_type == "coupon" && isActive == true] | order(brand asc)`;
-  return await client.fetch(query);
+  return await client.fetch(query, {}, { cache: 'no-store' });
 }
